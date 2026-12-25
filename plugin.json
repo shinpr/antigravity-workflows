@@ -1,0 +1,5 @@
+{
+  "name": "antigravity-workflows",
+  "version": "0.1.0",
+  "description": "Plan, implement, and review software changes with specialized agents in Antigravity CLI."
+}
