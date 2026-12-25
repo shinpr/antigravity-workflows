@@ -1,6 +1,6 @@
 # antigravity-workflows
 
-**antigravity-workflows** is an Antigravity CLI plugin that takes a change from requirements through implementation and review. Its main agent uses the scope you agreed on to decide which review findings warrant a fix.
+**antigravity-workflows** is an Antigravity CLI plugin that uses separate agents to implement and review code changes. The main agent decides which issues need a fix and which suggestions would just add unnecessary code.
 
 Say you want to export the current page of search results as CSV.
 
