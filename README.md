@@ -9,11 +9,16 @@ Say you want to export the current page of search results as CSV.
 
 For larger changes, a separate reviewer checks the design itself against your original request. If the design included a backend export service from the start, the reviewer can question whether saving the visible rows requires that service at all.
 
-Use the workflow when you want independent review without turning every suggestion into code you'll have to maintain. The extra calls cost time and tokens. For a straightforward fix you can verify yourself, use Antigravity directly.
-
 ## Quick start
 
-Install the plugin and start its main agent, `workflows`, in your project directory.
+- **[Full workflow](#full-workflow)**: Let agents plan and implement your change, with independent review from other agents. The extra calls cost time and tokens.
+- **[Guidance only](#guidance-only)**: Keep your own workflow. Get help scoping changes, choosing tests, and evaluating review feedback in `agy`.
+
+### Full workflow
+
+The full workflow includes all [eight guidance skills](guidance/skills). Run these commands in your project directory to install the plugin and start the main agent.
+
+**This replaces your current installation of the plugin, including any local edits.**
 
 ```sh
 agy plugin install https://github.com/shinpr/antigravity-workflows
@@ -30,9 +35,23 @@ The main agent estimates the work and selects a workflow based on the code and y
 
 After approval, agents verify each task and **commit the changes automatically** once repository checks pass. Separate agents review the completed change for code quality and security. Fixes within scope proceed without further approval.
 
+### Guidance only
+
+Install just the [eight skills](guidance/skills), without the recipes or custom agents.
+
+**This replaces your current installation of the plugin, including any local edits.**
+
+```sh
+agy plugin install https://github.com/shinpr/antigravity-workflows/tree/main/guidance
+```
+
+Start `agy` as usual. Antigravity loads the relevant skills automatically. For example, you can ask:
+
+> I was asked to export the current page as CSV. A reviewer wants all 12,000 rows. Should I make that change?
+
 ## Recipes
 
-`recipe-implement` chooses the backend, frontend, or fullstack workflow. Use the other recipes to resume at a specific stage or run a standalone task. If you request a review on its own, the agent asks before applying fixes.
+Recipes are available only with the full workflow. `recipe-implement` chooses the backend, frontend, or fullstack workflow. Use the other recipes to resume at a specific stage or run a standalone task. If you request a review on its own, the agent asks before applying fixes.
 
 <details>
 <summary>All 18 recipes</summary>
@@ -74,7 +93,7 @@ After approval, agents verify each task and **commit the changes automatically**
 
 ## Project files
 
-Work plans and task files are temporary. Unless your team reviews them in Git, add `docs/plans/` to your project's `.gitignore`. Keep requirements, architecture decisions, UI specifications, and design documents under version control.
+The full workflow creates temporary work plans and task files in `docs/plans/`. Unless your team reviews them in Git, add that directory to your project's `.gitignore`. Keep requirements, architecture decisions, UI specifications, and design documents under version control.
 
 ## License
 
