@@ -5,8 +5,6 @@ description: "Determines which PRD, ADR, UI Spec, Design Doc, and Work Plan a ch
 
 # Documentation Creation Criteria
 
-When a recipe or the user calls for this documentation process, follow the matrix, templates, and paths below. Otherwise, follow the project's conventions and use these criteria to advise on the requested documentation without adding new deliverables.
-
 ## Templates
 
 - **[prd-template.md](references/prd-template.md)** - Product Requirements Document template
@@ -15,7 +13,7 @@ When a recipe or the user calls for this documentation process, follow the matri
 - **[design-template.md](references/design-template.md)** - Technical Design Document template
 - **[plan-template.md](references/plan-template.md)** - Work Plan template
 
-## Creation Decision Matrix
+## Creation Decision Matrix [MANDATORY]
 
 | Structural Scale | Base Documents | Creation Order |
 |------------------|----------------|----------------|
