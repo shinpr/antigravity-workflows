@@ -1,5 +1,6 @@
 {
   "name": "antigravity-workflows",
-  "version": "0.1.0",
-  "description": "Plan, implement, and review software changes with specialized agents in Antigravity CLI."
+  "version": "0.2.0",
+  "description": "Plan, implement, and review software changes with specialized agents in Antigravity CLI.",
+  "skills": ["./guidance/skills"]
 }

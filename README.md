@@ -9,11 +9,15 @@ Say you want to export the current page of search results as CSV.
 
 For larger changes, a separate reviewer checks the design itself against your original request. If the design included a backend export service from the start, the reviewer can question whether saving the visible rows requires that service at all.
 
-Use the workflow when you want independent review without turning every suggestion into code you'll have to maintain. The extra calls cost time and tokens. For a straightforward fix you can verify yourself, use Antigravity directly.
+Use the workflow when you want independent review without turning every suggestion into code you'll have to maintain. The extra calls cost time and tokens. If you prefer to work directly in Antigravity, you can [install just the eight guidance skills](#guidance-only).
 
 ## Quick start
 
-Install the plugin and start its main agent, `workflows`, in your project directory.
+Choose the full workflow or guidance only. Both install as `antigravity-workflows`, so running either install command replaces the current plugin, including any local edits.
+
+### Full workflow
+
+Install the guidance skills, recipes, and custom agents. Start the main agent, `workflows`, in your project directory.
 
 ```sh
 agy plugin install https://github.com/shinpr/antigravity-workflows
@@ -30,9 +34,19 @@ The main agent estimates the work and selects a workflow based on the code and y
 
 After approval, agents verify each task and **commit the changes automatically** once repository checks pass. Separate agents review the completed change for code quality and security. Fixes within scope proceed without further approval.
 
+### Guidance only
+
+Keep your own development process. Install the [eight skills](guidance/skills) that help you scope changes, choose tests, and evaluate review feedback, without the recipes or custom agents:
+
+```sh
+agy plugin install https://github.com/shinpr/antigravity-workflows/tree/main/guidance
+```
+
+Start `agy` as usual. Antigravity loads relevant skills as you work. For example, if a reviewer suggests exporting all 12,000 rows, you can ask whether that suggestion fits the original request. The `reviewee-judgment` skill helps you assess the comment without starting another review.
+
 ## Recipes
 
-`recipe-implement` chooses the backend, frontend, or fullstack workflow. Use the other recipes to resume at a specific stage or run a standalone task. If you request a review on its own, the agent asks before applying fixes.
+Recipes are available only with the full workflow. `recipe-implement` chooses the backend, frontend, or fullstack workflow. Use the other recipes to resume at a specific stage or run a standalone task. If you request a review on its own, the agent asks before applying fixes.
 
 <details>
 <summary>All 18 recipes</summary>
