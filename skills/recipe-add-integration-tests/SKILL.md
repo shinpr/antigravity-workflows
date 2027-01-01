@@ -16,7 +16,7 @@ Read each of the following skills in full before starting Step 0.
 6. `ai-development-guide`
 7. `reviewee-judgment`
 
-**Context**: Test addition workflow for existing implementations
+**Scope**: Change only tests and their required harness, including during repairs and QA. If a valid check exposes a product defect, stop before further repairs or commits and report the evidence to the user. Product changes require separate authorization.
 
 ## Orchestrator Definition
 
@@ -67,7 +67,7 @@ Generate test skeletons from the following documents:
 }
 ```
 
-Verify returned artifact paths. When the selected set is empty, report that no integration/E2E skeleton was valuable and finish; otherwise continue to Step 3.
+Resolve `blocked` through Orchestrator Escalation Resolution. On `completed`, verify returned paths. An empty selection finishes the recipe without test changes; otherwise continue to Step 3.
 
 ### Step 3: Create Task Files
 
@@ -81,7 +81,7 @@ Group the returned artifacts by `implementationKind` and create at most one task
 Populate the llm-friendly-context Task File Contract with:
 
 - `Source Plan Tasks: N/A — standalone test-addition flow`
-- `Implementation Outcome`: implement every skeleton in this task's artifact group as a runnable integration/E2E test
+- `Implementation Outcome`: implement every assigned skeleton as a runnable integration/E2E test. Change only tests and their required harness. If a valid check exposes a product defect, preserve the check and report the command, observed result and violated contract through the existing escalation path.
 - `Governing Sources`: the supplied Design Doc/UI Spec paths and the ACs cited by the skeletons
 - `Target Files`: the `path` of every artifact in this task's group
 - `Investigation Targets`: the governing sections, generated skeletons, and one representative existing test per selected lane
